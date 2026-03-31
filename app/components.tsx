@@ -88,10 +88,10 @@ export function ArchetypeSelector() {
         return (
           <div
             key={key}
-            className={`relative bg-surface-container-high p-6 md:p-8 cursor-pointer transition-all duration-300 ${
+            className={`relative bg-surface-container-high p-8 md:p-10 cursor-pointer transition-all duration-300 ${
               isSelected
-                ? "border-l-[3px] border-l-primary shadow-amber-glow"
-                : "border-l-[3px] border-l-transparent hover:bg-surface-container-highest"
+                ? "border-l-[4px] border-l-primary shadow-amber-glow"
+                : "border-l-[4px] border-l-transparent hover:bg-surface-container-highest hover:border-l-outline"
             }`}
             onClick={() => handleSelect(key)}
             role="button"
@@ -102,10 +102,10 @@ export function ArchetypeSelector() {
             <span className="absolute top-3 right-3 font-label text-[0.55rem] font-bold uppercase tracking-[0.15em] bg-primary text-on-primary px-2 py-0.5">
               {a.stamp}
             </span>
-            <div className="text-3xl md:text-4xl mb-4 text-primary">
+            <div className="text-4xl md:text-5xl mb-5 text-primary">
               {a.emoji}
             </div>
-            <h3 className="font-label text-sm font-bold uppercase tracking-wider text-on-surface mb-2">
+            <h3 className="font-label text-base font-bold uppercase tracking-wider text-on-surface mb-3">
               {a.label}
             </h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
@@ -121,7 +121,7 @@ export function ArchetypeSelector() {
 /* ==================== DYNAMIC SHELF ==================== */
 
 export function DynamicShelf() {
-  const [profile, setProfile] = useState<Archetype | null>(null);
+  const [profile, setProfile] = useState<Archetype>("cozy");
 
   useEffect(() => {
     const load = () => {
@@ -132,14 +132,6 @@ export function DynamicShelf() {
     window.addEventListener("profileChanged", load);
     return () => window.removeEventListener("profileChanged", load);
   }, []);
-
-  if (!profile) {
-    return (
-      <p className="text-center text-on-surface-variant font-cormorant italic text-lg py-12">
-        Choose your story above to see your personalized shelf.
-      </p>
-    );
-  }
 
   const data = archetypeMap[profile];
 
