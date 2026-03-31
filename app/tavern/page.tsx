@@ -1,3 +1,5 @@
+import { images } from "@/lib/images";
+
 export const metadata = {
   title: "The Tavern — Fable & Ember",
 };
@@ -6,17 +8,19 @@ export default function TavernPage() {
   return (
     <>
       {/* Hero — overlapping text */}
-      <section className="relative pt-32 pb-24 px-6 md:px-16 bg-background overflow-hidden">
-        {/* Faint background glow */}
+      <section className="relative pt-32 pb-24 px-6 md:px-16 overflow-hidden">
+        {/* Full-width tavern background */}
         <div
-          className="absolute top-0 right-0 w-96 h-96 opacity-30"
+          className="absolute inset-0 opacity-40"
           style={{
-            background:
-              "radial-gradient(circle, rgba(212,145,58,0.1) 0%, transparent 70%)",
-            filter: "blur(40px)",
+            backgroundImage: `url(${images.tavern})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         />
-        <div className="max-w-7xl mx-auto relative">
+        <div className="absolute inset-0 bg-background/80" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-6">
             Fable &amp; Ember &middot; Est. 2024
           </span>
@@ -30,8 +34,19 @@ export default function TavernPage() {
       </section>
 
       {/* Editorial story */}
-      <section className="py-36 px-6 md:px-16 bg-surface-container-lowest">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+      <section className="relative py-36 px-6 md:px-16 overflow-hidden">
+        {/* Parchment texture background */}
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: `url(${images.parchment})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 bg-surface-container-lowest/95" />
+
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-12 gap-16">
           {/* Pull quote left */}
           <div className="md:col-span-5">
             <p className="font-cormorant italic text-2xl md:text-3xl text-on-surface leading-relaxed">

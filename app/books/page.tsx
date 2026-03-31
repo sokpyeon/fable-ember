@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { booksByCategory } from "@/lib/data";
+import { images } from "@/lib/images";
 
 export const metadata = {
   title: "Books — Fable & Ember",
@@ -8,8 +10,19 @@ export default function BooksPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-20 px-6 md:px-16 bg-background">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative pt-32 pb-20 px-6 md:px-16 overflow-hidden">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage: `url(${images.bookAncient})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 bg-background/85" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-4">
             Curated Reading Lists
           </span>
@@ -19,6 +32,23 @@ export default function BooksPage() {
           <p className="font-cormorant italic text-on-surface-variant text-xl">
             Books for every kind of reader.
           </p>
+        </div>
+      </section>
+
+      {/* Featured book stack image */}
+      <section className="px-6 md:px-16 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative h-[240px] w-full max-w-2xl overflow-hidden">
+            <Image
+              src={images.bookStack}
+              alt="Stack of books"
+              fill
+              className="object-cover"
+              style={{ filter: "grayscale(0.2)" }}
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          </div>
         </div>
       </section>
 

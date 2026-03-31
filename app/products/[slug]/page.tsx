@@ -1,7 +1,16 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { candles } from "@/lib/data";
+import { images } from "@/lib/images";
 import { VariantSelector, ReadingCompanion } from "@/app/components";
+
+const candleImageMap: Record<string, string> = {
+  hearth: images.candleAmber,
+  nightshade: images.candleDark,
+  emberfall: images.candleFlame,
+  "witching-hour": images.candleTaper,
+};
 
 export function generateStaticParams() {
   return candles.map((c) => ({ slug: c.slug }));
@@ -16,6 +25,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const candle = candles.find((c) => c.slug === params.slug);
   if (!candle) notFound();
+
+  const candleImage = candleImageMap[candle.slug] || images.candleAmber;
 
   return (
     <>
@@ -77,17 +88,24 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </blockquote>
             </div>
 
-            {/* Right column — decorative (45%) */}
+            {/* Right column — candle image (45%) */}
             <div className="md:col-span-5 flex flex-col items-center justify-center min-h-[400px]">
-              {/* Amber glow orb */}
+              {/* Candle image */}
               <div
-                className="w-56 h-56 md:w-72 md:h-72"
+                className="relative w-full max-w-sm aspect-[3/4]"
                 style={{
-                  background:
-                    "radial-gradient(circle, rgba(212,145,58,0.25) 0%, rgba(212,145,58,0.08) 40%, transparent 70%)",
-                  filter: "blur(25px)",
+                  boxShadow: "0 24px 80px -12px rgba(212,145,58,0.25)",
                 }}
-              />
+              >
+                <Image
+                  src={candleImage}
+                  alt={candle.name}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 400px"
+                />
+              </div>
+
               {/* Tags as archival stamps */}
               <div className="flex flex-wrap gap-2 mt-8 justify-center">
                 {candle.tags.map((tag) => (

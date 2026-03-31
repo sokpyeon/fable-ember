@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { images } from "@/lib/images";
 import {
   ArchetypeSelector,
   DynamicShelf,
@@ -11,18 +12,26 @@ export default function Home() {
     <>
       {/* ===== HERO (full viewport) ===== */}
       <section
-        className="relative min-h-screen flex flex-col justify-center px-6 md:px-16"
-        style={{
-          background:
-            "#100e0b radial-gradient(ellipse at 50% 50%, rgba(212,145,58,0.06) 0%, transparent 70%)",
-        }}
+        className="relative min-h-screen flex flex-col justify-center px-6 md:px-16 overflow-hidden"
       >
+        {/* Background image */}
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage: `url(${images.heroLibrary})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-transparent" />
+
         {/* Top-left coordinate label */}
-        <span className="absolute top-24 left-6 md:left-16 font-label text-[0.6rem] text-primary tracking-[0.25em] uppercase">
+        <span className="relative z-10 absolute top-24 left-6 md:left-16 font-label text-[0.6rem] text-primary tracking-[0.25em] uppercase">
           Est. 2024 &middot; Houston, TX
         </span>
 
-        <div className="max-w-5xl">
+        <div className="max-w-5xl relative z-10">
           <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-light text-on-surface tracking-tight leading-[0.9] mb-6">
             Fable &amp; Ember
           </h1>
@@ -32,7 +41,7 @@ export default function Home() {
         </div>
 
         {/* Bottom scroll indicator */}
-        <div className="absolute bottom-12 left-6 md:left-16 flex flex-col gap-3">
+        <div className="relative z-10 absolute bottom-12 left-6 md:left-16 flex flex-col gap-3">
           <div
             className="w-16 h-px"
             style={{ background: "rgba(212,145,58,0.4)" }}
@@ -43,7 +52,7 @@ export default function Home() {
         </div>
 
         {/* Micro-detail bottom-right */}
-        <span className="absolute bottom-12 right-6 md:right-16 font-label text-[0.5rem] text-outline-variant tracking-widest uppercase">
+        <span className="relative z-10 absolute bottom-12 right-6 md:right-16 font-label text-[0.5rem] text-outline-variant tracking-widest uppercase">
           29.7604&deg; N, 95.3698&deg; W
         </span>
       </section>
@@ -113,8 +122,19 @@ export default function Home() {
       </section>
 
       {/* ===== NEWSLETTER — THE TAVERN LEDGER ===== */}
-      <section className="py-36 md:py-44 px-6 md:px-16 bg-surface-container-low">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative py-36 md:py-44 px-6 md:px-16 overflow-hidden">
+        {/* Forest background */}
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `url(${images.heroForest})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 bg-surface-container-low/90" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <h2 className="font-headline text-4xl md:text-5xl font-light text-on-surface mb-4">
             Join the Tavern Ledger
           </h2>
