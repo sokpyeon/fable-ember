@@ -7,36 +7,69 @@ export const metadata = {
 export default function BooksPage() {
   return (
     <>
-      <div className="page-header">
-        <h1 style={{ fontFamily: "var(--font-cormorant)" }}>The Shelves</h1>
-        <p>Curated reads for every kind of reader soul.</p>
-      </div>
+      {/* Hero */}
+      <section className="pt-32 pb-20 px-6 md:px-16 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-4">
+            Curated Reading Lists
+          </span>
+          <h1 className="font-headline text-6xl md:text-8xl font-light text-on-surface mb-4">
+            The Library
+          </h1>
+          <p className="font-cormorant italic text-on-surface-variant text-xl">
+            Books for every kind of reader.
+          </p>
+        </div>
+      </section>
 
-      <section className="section" style={{ paddingTop: "1rem" }}>
-        {booksByCategory.map((cat) => (
-          <div key={cat.category} className="book-category">
-            <h3 style={{ fontFamily: "var(--font-cormorant)" }}>{cat.category}</h3>
-            <div className="book-list">
-              {cat.books.map((book) => (
-                <div key={book.title} className="book-item">
-                  <div>
-                    <h4 style={{ fontFamily: "var(--font-cormorant)" }}>{book.title}</h4>
-                    <p className="author">{book.author}</p>
-                    <p className="vibe">{book.vibe}</p>
-                  </div>
-                  <a
-                    href={book.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="find-link"
+      {/* Categories */}
+      <section className="py-16 px-6 md:px-16 bg-background">
+        <div className="max-w-7xl mx-auto">
+          {booksByCategory.map((cat, catIdx) => (
+            <div key={cat.category} className="mb-24 last:mb-0">
+              {/* Amber rule separator */}
+              {catIdx > 0 && (
+                <div
+                  className="h-px w-full mb-16"
+                  style={{ background: "rgba(212,145,58,0.2)" }}
+                />
+              )}
+
+              <h2 className="font-headline text-3xl md:text-4xl font-light text-on-surface mb-12">
+                {cat.category}
+              </h2>
+
+              <div className="grid grid-cols-1 gap-10">
+                {cat.books.map((book) => (
+                  <div
+                    key={book.title}
+                    className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-16 group"
                   >
-                    Find it &rarr;
-                  </a>
-                </div>
-              ))}
+                    <div className="flex-1">
+                      <h3 className="font-headline text-xl md:text-2xl font-medium text-on-surface mb-1">
+                        {book.title}
+                      </h3>
+                      <p className="font-label text-xs text-outline tracking-wider uppercase mb-2">
+                        {book.author}
+                      </p>
+                      <p className="font-body text-sm text-on-surface-variant leading-relaxed max-w-lg">
+                        {book.vibe}
+                      </p>
+                    </div>
+                    <a
+                      href={book.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label text-sm text-primary hover:text-[#ffd9a0] tracking-wide shrink-0 self-start mt-1"
+                    >
+                      Find it &rarr;
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
     </>
   );

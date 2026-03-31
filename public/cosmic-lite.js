@@ -30,8 +30,27 @@ var bookMap = {
 };
 
 var candleMap = {
-  cozy: { name: "The Hearthstone", scent: "Firewood. Aged oak. Cedar and clove.", slug: "hearth" },
+  cozy: { name: "The Hearth", scent: "Firewood. Aged oak. Cedar and clove.", slug: "hearth" },
   dark: { name: "The Nightshade", scent: "Dark musk. Black rose. Night-blooming jasmine.", slug: "nightshade" },
   epic: { name: "The Emberfall", scent: "Cedarwood. Leather. Cold iron. Distant bonfire.", slug: "emberfall" },
   haunted: { name: "The Witching Hour", scent: "Aged paper. Clove. Rain on stone.", slug: "witching-hour" }
 };
+
+function renderDynamicShelf(containerId) {
+  var profile = getProfile();
+  if (!profile || !bookMap[profile]) return;
+  var container = document.getElementById(containerId);
+  if (!container) return;
+  var candle = candleMap[profile];
+  var books = bookMap[profile];
+  container.setAttribute("data-profile", profile);
+}
+
+function renderReadingCompanion(containerId, productSlug) {
+  var profile = getProfile();
+  if (!profile || !bookMap[profile]) return;
+  var container = document.getElementById(containerId);
+  if (!container) return;
+  var books = bookMap[profile];
+  container.setAttribute("data-profile", profile);
+}

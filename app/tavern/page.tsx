@@ -5,81 +5,118 @@ export const metadata = {
 export default function TavernPage() {
   return (
     <>
-      <div className="page-header">
-        <h1 style={{ fontFamily: "var(--font-cormorant)" }}>The Tavern</h1>
-        <p>Every great story starts somewhere. Ours started at the bar.</p>
-      </div>
-
-      {/* ===== STORY ===== */}
-      <section className="section" style={{ paddingTop: "1rem" }}>
-        <div className="tavern-story">
-          <p style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.15rem" }}>
-            Fable &amp; Ember was born on a Tuesday night, somewhere between the second
-            glass of wine and a heated debate about whether enemies-to-lovers is a trope
-            or a lifestyle.
-          </p>
-          <p>
-            Two friends. A shared love of fantasy that bordered on obsession. And a simple
-            question: why did no candle actually smell like the worlds we spent half our
-            lives living in?
-          </p>
-          <p>So we made them.</p>
-          <p>
-            Every candle in this shop was made by hand, named for a mood, and tested by
-            readers who know the difference between good atmosphere and great atmosphere.
-            We are not a factory. We are two women who believe the right scent can pull you
-            deeper into a story you never want to leave.
-          </p>
-          <p>
-            The name comes from both of us. The fable &mdash; because every great story
-            deserves to be told. The ember &mdash; because the right light changes
-            everything.
+      {/* Hero — overlapping text */}
+      <section className="relative pt-32 pb-24 px-6 md:px-16 bg-background overflow-hidden">
+        {/* Faint background glow */}
+        <div
+          className="absolute top-0 right-0 w-96 h-96 opacity-30"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(212,145,58,0.1) 0%, transparent 70%)",
+            filter: "blur(40px)",
+          }}
+        />
+        <div className="max-w-7xl mx-auto relative">
+          <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-6">
+            Fable &amp; Ember &middot; Est. 2024
+          </span>
+          <h1 className="font-headline text-7xl md:text-9xl font-light text-on-surface tracking-tight leading-[0.85] mb-8">
+            The Tavern
+          </h1>
+          <p className="font-cormorant italic text-on-surface-variant text-xl md:text-2xl max-w-xl">
+            Every great story starts somewhere. Ours started at the bar.
           </p>
         </div>
       </section>
 
-      {/* ===== WHAT WE BELIEVE ===== */}
-      <section className="section-dark">
-        <div className="section-inner">
-          <div className="section-header">
-            <h2 style={{ fontFamily: "var(--font-cormorant)" }}>What We Believe</h2>
+      {/* Editorial story */}
+      <section className="py-36 px-6 md:px-16 bg-surface-container-lowest">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+          {/* Pull quote left */}
+          <div className="md:col-span-5">
+            <p className="font-cormorant italic text-2xl md:text-3xl text-on-surface leading-relaxed">
+              &ldquo;Fable &amp; Ember was born on a Tuesday night, somewhere
+              between the second glass of wine and a heated debate about whether
+              enemies-to-lovers is a trope or a lifestyle.&rdquo;
+            </p>
           </div>
-          <div className="beliefs">
-            <div className="belief" style={{ fontFamily: "var(--font-cormorant)" }}>
-              &ldquo;Books deserve ceremony.&rdquo;
-            </div>
-            <div className="belief" style={{ fontFamily: "var(--font-cormorant)" }}>
-              &ldquo;Atmosphere is not optional.&rdquo;
-            </div>
-            <div className="belief" style={{ fontFamily: "var(--font-cormorant)" }}>
-              &ldquo;The right candle is the one that smells like home.&rdquo;
+
+          {/* Body copy right */}
+          <div className="md:col-span-7 md:col-start-6">
+            <div className="space-y-6 font-body text-on-surface-variant leading-relaxed">
+              <p>
+                Two friends. A shared love of fantasy that bordered on obsession.
+                And a simple question: why did no candle actually smell like the
+                worlds we spent half our lives living in?
+              </p>
+              <p>So we made them.</p>
+              <p>
+                Every candle in this shop was made by hand, named for a mood, and
+                tested by readers who know the difference between good atmosphere
+                and great atmosphere. We are not a factory. We are two women who
+                believe the right scent can pull you deeper into a story you
+                never want to leave.
+              </p>
+              <p>
+                The name comes from both of us. The fable — because every great
+                story deserves to be told. The ember — because the right light
+                changes everything.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== FIND US ===== */}
-      <section className="section">
-        <div className="section-header">
-          <h2 style={{ fontFamily: "var(--font-cormorant)" }}>Find Us</h2>
+      {/* Belief statements */}
+      <section className="py-36 px-6 md:px-16 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-16">
+            What We Believe
+          </span>
+
+          <div className="space-y-16">
+            {[
+              "Books deserve ceremony.",
+              "Atmosphere is not optional.",
+              "The right candle is the one that smells like home.",
+            ].map((belief) => (
+              <blockquote
+                key={belief}
+                className="font-headline text-3xl md:text-4xl font-light text-on-surface pl-8 border-l-[3px] border-l-primary leading-snug"
+              >
+                &ldquo;{belief}&rdquo;
+              </blockquote>
+            ))}
+          </div>
         </div>
-        <div className="find-us">
-          <p>
-            We are online for now &mdash; but we are always at the bar if you know where
-            to look.
+      </section>
+
+      {/* Find Us */}
+      <section className="py-36 px-6 md:px-16 bg-surface-container-low">
+        <div className="max-w-7xl mx-auto">
+          <span className="font-label text-[0.65rem] font-bold uppercase tracking-[0.25em] text-primary block mb-6">
+            Find Us
+          </span>
+          <p className="font-body text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+            We are online for now — but we are always at the bar if you know
+            where to look.
           </p>
-          <p>
+          <div className="flex flex-col gap-4">
             <a
               href="https://instagram.com/fabledembers"
               target="_blank"
               rel="noopener noreferrer"
+              className="font-label text-lg text-primary hover:text-[#ffd9a0] tracking-wide"
             >
               @fabledembers
             </a>
-          </p>
-          <p>
-            <a href="mailto:hello@fableandember.shop">hello@fableandember.shop</a>
-          </p>
+            <a
+              href="mailto:hello@fableandember.shop"
+              className="font-label text-lg text-primary hover:text-[#ffd9a0] tracking-wide"
+            >
+              hello@fableandember.shop
+            </a>
+          </div>
         </div>
       </section>
     </>
